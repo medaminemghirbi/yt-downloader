@@ -52,15 +52,30 @@ def entry_key(url):
     return extract_watch_video_url(url)
 
 
+def is_link(text):
+    parsed = urlparse(text)
+    return parsed.scheme in ("http", "https") and bool(parsed.netloc)
+
+
+def audio_stream(url, on_progress_callback=None):
+    """The audio-only stream of one video (a pytubefix Stream)."""
+    stream = YouTube(url, on_progress_callback=on_progress_callback).streams.filter(only_audio=True).first()
+    if stream is None:
+        raise ValueError("This video has no audio stream.")
+    return stream
+
+
+def mp3_name(path):
+    """Same name with .mp3: the audio is saved as-is, only the extension changes."""
+    return os.path.splitext(path)[0] + ".mp3"
+
+
 def download_video(url, output_folder, on_progress_callback=on_progress, log=print):
-    yt = YouTube(url, on_progress_callback=on_progress_callback)
-    ys = yt.streams.filter(only_audio=True).first()
+    ys = audio_stream(url, on_progress_callback)
 
     out_file = ys.download(output_path=output_folder)
 
-    # Convert to mp3
-    base, ext = os.path.splitext(out_file)
-    new_file = safe_rename(base + ".mp3")
+    new_file = safe_rename(mp3_name(out_file))
     os.rename(out_file, new_file)
 
     log(f"Done → {new_file}")

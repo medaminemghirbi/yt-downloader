@@ -62,6 +62,10 @@ button, input, textarea { font: inherit; color: inherit; }
   .layout { grid-template-columns: 1fr; }
 }
 
+/* single-column pages (online version) */
+.top.narrow, .layout.narrow { max-width: 640px; }
+.layout.narrow { grid-template-columns: 1fr; }
+
 .card {
   background: var(--card);
   border: 1px solid var(--line);

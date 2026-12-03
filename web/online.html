@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube → MP3</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top narrow">
+    <h1>YouTube <span aria-hidden="true">→</span> MP3</h1>
+    <p>Paste a link, get the song in your downloads.</p>
+  </header>
+
+  <main class="layout narrow">
+    <form class="card" method="post" action="/">
+      $error
+
+      <section>
+        <h2><span class="step">1</span> YouTube link</h2>
+        <input name="url" type="url" value="$url" required spellcheck="false" autocomplete="off"
+          aria-label="YouTube link" placeholder="https://www.youtube.com/watch?v=…">
+        <p class="hint">One song at a time. A link from a playlist or mix downloads just that song.</p>
+      </section>
+
+      <section>
+        <h2><span class="step">2</span> Password</h2>
+        <input name="password" type="password" required autocomplete="current-password" aria-label="Password">
+      </section>
+
+      <button class="primary" type="submit">Download MP3</button>
+      <p class="hint">The download starts after a few seconds, once the server has reached YouTube.</p>
+    </form>
+  </main>
+</body>
+</html>
