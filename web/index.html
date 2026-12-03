@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube → MP3</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>YouTube <span aria-hidden="true">→</span> MP3</h1>
+    <p>Pick a folder, paste links, download.</p>
+  </header>
+
+  <main class="layout">
+    <form class="card" method="post" action="/">
+      $error
+
+      <section>
+        <h2><span class="step">1</span> Download folder</h2>
+        <div class="path-row">
+          <input name="dir" value="$dir" aria-label="Folder path" spellcheck="false" autocomplete="off">
+          <button type="submit">Open</button>
+        </div>
+        <p class="hint">Click a folder to go into it, or type a path. A folder that doesn't exist yet is created when you download.</p>
+        <div class="places" aria-label="Shortcuts">$places</div>
+        <div class="folders" aria-label="Subfolders">$folders</div>
+        $note
+      </section>
+
+      <section>
+        <h2><span class="step">2</span> YouTube links</h2>
+        <textarea name="urls" rows="9" spellcheck="false" aria-label="YouTube links"
+          placeholder="One link per line: videos, albums or playlists">$urls</textarea>
+      </section>
+
+      <button class="primary" type="submit" formaction="/download">
+        Download to <strong>$dir_name</strong>
+      </button>
+    </form>
+
+    <section class="card">
+      <h2>Progress</h2>
+      <iframe src="/status" title="Download progress"></iframe>
+    </section>
+  </main>
+</body>
+</html>
