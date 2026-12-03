@@ -1,0 +1,3 @@
+# The only third-party library: everything else in app.py / youtube.py is Python's standard library.
+# Not pinned exactly: YouTube changes often, and older pytubefix versions stop working.
+pytubefix>=11.4.0
